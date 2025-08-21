@@ -1,0 +1,12 @@
+{% extends 'blog/base.html' %}
+{% block title %}{{ post.title }} - My Blog{% endblock %}
+{% block content %}
+<h1>{{ post.title }}</h1>
+<p><em>{{ post.created_at|date:"Y-m-d H:i" }}</em></p>
+<p>{{ post.content|linebreaks }}</p>
+
+<p>
+  <a class="btn" href="{% url 'post_update' post.pk %}">Edit</a>
+  <a class="btn" href="{% url 'post_delete' post.pk %}">Delete</a>
+</p>
+{% endblock %}

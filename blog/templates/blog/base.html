@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>{% block title %}My Blog{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    nav a {
+      margin-right: 12px;
+    }
+
+    .btn {
+      padding: 6px 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      display: inline-block;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <nav>
+      <a href="{% url 'post_list' %}" class="btn">Home</a>
+      <a href="{% url 'post_create' %}" class="btn">New Post</a>
+    </nav>
+    <hr />
+    {% block content %}{% endblock %}
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,11 @@
+{% extends 'blog/base.html' %}
+{% block title %}{{ mode }} Post - My Blog{% endblock %}
+{% block content %}
+<h1>{{ mode }} Post</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn" type="submit">Save</button>
+  <a class="btn" href="{% url 'post_list' %}">Cancel</a>
+</form>
+{% endblock %}
